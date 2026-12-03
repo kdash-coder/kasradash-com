@@ -140,6 +140,16 @@ h1, h2, h3, h4 {
   font-size: 0.925em;
 }
 
+/* Wide tables scroll inside the reading card on phones instead of spilling past it. */
+@media (max-width: 639px) {
+  .prose-well table,
+  .prose-kasra table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 .prose-well img {
   border: 1px solid #e8e6f2;
   border-radius: 12px;

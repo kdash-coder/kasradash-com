@@ -4,7 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TocScrollSpy from '../components/TocScrollSpy.astro';
 import { SITE_URL } from '../lib/site';
-import { articleNode } from '../lib/schema';
+import { articleNode, itemListNode, faqPageNode } from '../lib/schema';
 
 interface Heading {
   depth: number;
@@ -30,9 +30,11 @@ interface Props {
   datePublished?: string;
   dateModified?: string;
   noindex?: boolean;
+  itemList?: { name: string; url: string; description?: string }[];
+  faq?: { q: string; a: string }[];
 }
 
-const { title, description, h1, path, siloName, siloUrl, headings, related, ogImage, datePublished, dateModified, noindex } = Astro.props;
+const { title, description, h1, path, siloName, siloUrl, headings, related, ogImage, datePublished, dateModified, noindex, itemList, faq } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
 
 // Live byline format: "Last Updated August 3, 2026"
@@ -50,6 +52,8 @@ const crumbs = [
 const canonical = new URL(path, SITE_URL).href;
 const graphNodes = [
   articleNode({ canonical, headline: h1, description, image: ogImage, datePublished, dateModified }),
+  ...(itemList?.length ? [itemListNode(canonical, h1, itemList)] : []),
+  ...(faq?.length ? [faqPageNode(canonical, faq)] : []),
 ];
 ---
 
