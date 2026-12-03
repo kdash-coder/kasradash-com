@@ -8,7 +8,8 @@
  * Rules this module enforces (entity blueprint, reports PLAN.md §C):
  * - ONE #person definition, @type Person only (never Person+Organization).
  * - Article/BlogPosting author is ALWAYS { '@id': PERSON_ID } — no second author id.
- * - No FAQPage anywhere (deprecated for commercial sites Aug 2023).
+ * - No FAQPage by default (rich result restricted Aug 2023). A page may opt in through its
+ *   `faq` frontmatter; the validator allowlists those paths (FAQ_ALLOWED_PATHS).
  * - No kgmid URLs in sameAs (the live site's three claims are unverified).
  * - No TikTok in sameAs (ownership unconfirmed).
  * - All sameAs URLs verified live 2026-08-11 (brain audit, q3-asset-inventory.md).
@@ -394,6 +395,38 @@ export function articleNode({ canonical, headline, description, image, datePubli
 }
 
 /** Wrap nodes into the page's single JSON-LD payload. */
+/** ItemList for a ranked listicle. Items keep frontmatter order (position 1 = rank 1). */
+export function itemListNode(canonical: string, name: string, items: { name: string; url: string; description?: string }[]) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${canonical}#itemlist`,
+    name,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      url: item.url,
+      ...(item.description ? { description: item.description } : {}),
+    })),
+  };
+}
+
+/** FAQPage for a page that opted in via `faq` frontmatter. Text must match the visible FAQ. */
+export function faqPageNode(canonical: string, faq: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    isPartOf: { '@id': webPageId(canonical) },
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
 export function buildGraph(nodes: object[]) {
   return {
     '@context': 'https://schema.org',

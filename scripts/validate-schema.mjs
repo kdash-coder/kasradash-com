@@ -10,7 +10,7 @@
  *     (references by bare @id are fine anywhere);
  *  4. exactly one definition of #website;
  *  5. no @id is DEFINED twice in one page's graph (the live site's collision class);
- *  6. zero FAQPage nodes (deprecated Aug 2023);
+ *  6. zero FAQPage nodes (rich result restricted Aug 2023), except on paths in FAQ_ALLOWED_PATHS;
  *  7. every author/publisher on Article-like nodes is an @id ref to #person;
  *  8. no forbidden URLs anywhere in the JSON-LD: kgmid self-claims, TikTok,
  *     fbcdn/gstatic hotlinks, http:// (non-https);
@@ -25,6 +25,8 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE_URL = 'https://kasradash.com';
+// Pages that deliberately opt in to FAQPage through `faq` frontmatter. Keep this list short.
+const FAQ_ALLOWED_PATHS = new Set(['/quick-reads/best-ai-seo-communities/']);
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
@@ -61,6 +63,12 @@ if (!existsSync(DIST)) {
 }
 
 const pages = htmlFiles(DIST);
+
+/** dist-relative "quick-reads/x/index.html" -> site path "/quick-reads/x/". */
+function faqAllowed(page) {
+  const path = '/' + page.split('\\').join('/').replace(/index\.html$/, '');
+  return FAQ_ALLOWED_PATHS.has(path);
+}
 if (pages.length === 0) {
   console.error('No HTML pages found in dist/.');
   process.exit(1);
@@ -165,7 +173,7 @@ for (const file of pages) {
 
   // FAQPage ban.
   for (const node of nodes) {
-    if (typesOf(node).includes('FAQPage')) fail(page, 'FAQPage node present (deprecated Aug 2023)');
+    if (typesOf(node).includes('FAQPage') && !faqAllowed(page)) fail(page, 'FAQPage node present (not in FAQ_ALLOWED_PATHS)');
   }
 
   // @id definition bookkeeping.
@@ -362,4 +370,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('Schema validation clean: one #person per page, zero FAQPage, all authors → #person, no forbidden URLs.');
+console.log('Schema validation clean: one #person per page, FAQPage only on allowlisted pages, all authors → #person, no forbidden URLs.');
