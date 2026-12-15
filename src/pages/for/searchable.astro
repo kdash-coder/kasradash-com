@@ -13,6 +13,13 @@ const contactHref = 'mailto:me@kasradash.com';
 
 const packages = [
   {
+    name: '1-year channel sponsorship',
+    price: '£15,000',
+    detail: 'Searchable becomes the sponsor of the channel for a full year: 48 videos, each one marked "Sponsored by Searchable" with a 30-second ad placement. That works out at about £312 a video.',
+    featured: true,
+    wide: true,
+  },
+  {
     name: 'Five YouTube videos',
     price: '£4,000',
     detail: 'Five sponsored integrations on my channel, in my own words. That works out at £800 a video.',
@@ -22,7 +29,19 @@ const packages = [
     name: 'Masterminders 2027 Platinum + 3 videos',
     price: '£8,500',
     detail: 'Platinum partner at The Masterminders 2027 (23 to 25 June, Manchester, 350 SEOs, agency owners and business owners), with three YouTube videos included at no extra cost.',
-    featured: true,
+    featured: false,
+  },
+  {
+    name: 'Use me in your ads',
+    price: '£4,000',
+    detail: 'Use me in your own paid ads to promote Searchable.',
+    featured: false,
+  },
+  {
+    name: 'Email to my mailing list',
+    price: '£1,500',
+    detail: 'A dedicated email about Searchable, sent to my mailing list.',
+    featured: false,
   },
 ];
 
@@ -49,7 +68,7 @@ const terms = [
   },
   {
     heading: 'Payment upfront',
-    body: 'Payment is made in full before the videos are produced.',
+    body: 'Payment is made upfront. For the 1-year sponsorship, we can agree a payment schedule.',
   },
 ];
 ---
@@ -63,7 +82,7 @@ const terms = [
           Working together: Searchable
         </h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Thanks for reaching out, JP and Louis. Here are the two ways we can work together, and how I work. The videos run on my YouTube channel,{' '}
+          Thanks for reaching out, JP and Louis. Here are the ways we can work together, and how I work. The videos run on my YouTube channel,{' '}
           <a href="https://www.youtube.com/@kasradash" rel="noopener" target="_blank" class="font-semibold text-lavender transition hover:text-white">@kasradash</a>, which had 37.4k subscribers in November 2026.
         </p>
       </div>
@@ -72,7 +91,7 @@ const terms = [
     <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-label="Pricing">
       <div class="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
         {packages.map((p) => (
-          <div class={`flex flex-col rounded-[20px] border p-7 ${p.featured ? 'border-brand-500/60 bg-deep shadow-lg shadow-brand-500/15' : 'border-tint-border bg-tint'}`}>
+          <div class={`flex flex-col rounded-[20px] border p-7 ${p.wide ? 'sm:col-span-2' : ''} ${p.featured ? 'border-brand-500/60 bg-deep shadow-lg shadow-brand-500/15' : 'border-tint-border bg-tint'}`}>
             {p.featured && <p class="font-display text-xs font-bold uppercase tracking-wider text-brand-600">Best value</p>}
             <h2 class={`font-display text-lg font-bold text-ink ${p.featured ? 'mt-2' : ''}`}>{p.name}</h2>
             <p class="mt-3 font-display text-4xl font-bold tracking-tight text-ink">{p.price}</p>
@@ -118,7 +137,7 @@ const terms = [
       <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Want a slot?</h2>
         <p class="mx-auto mt-3 max-w-xl text-muted">
-          Let me know which option works best for you, and we will get the first video booked in.
+          Let me know which option works best for you, or mix and match, and we will get it booked in.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href={contactHref} class="btn-gradient px-6 py-3 text-sm font-bold shadow-lg shadow-brand-500/25 transition hover:shadow-xl hover:shadow-brand-500/40">
