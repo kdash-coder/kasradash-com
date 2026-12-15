@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const STATIC_NOINDEX_PATHS = [
   // Private sponsor rate card — unlisted, Kasra shares the URL manually.
   '/video-rate-card/',
-  '/video-rate-card/searchable/',
+  '/for/searchable/',
 ];
 
 function walk(dir, out = []) {
