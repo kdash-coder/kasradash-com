@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/* UNLISTED page made for Searchable (JP Garbaccio / Louis), Dec 2026.
+ * noindex,nofollow + excluded from the sitemap (src/lib/noindex.mjs)
+ * + zero internal links to it anywhere on the site. Kasra shares the URL manually. */
+
+const title = 'Kasra Dash x Searchable';
+const description =
+  'YouTube and Masterminders 2027 sponsorship options for Searchable.';
+
+const contactHref = 'mailto:me@kasradash.com';
+
+const packages = [
+  {
+    name: 'Five YouTube videos',
+    price: '£4,000',
+    detail: 'Five sponsored integrations on my channel, in my own words. That works out at £800 a video.',
+    featured: false,
+  },
+  {
+    name: 'Masterminders 2027 Platinum + 3 videos',
+    price: '£8,500',
+    detail: 'Platinum partner at The Masterminders 2027 (23 to 25 June, Manchester, 350 SEOs, agency owners and business owners), with three YouTube videos included at no extra cost.',
+    featured: true,
+  },
+];
+
+const platinum = [
+  'A 3x3m booth on Conference Day',
+  'The attendee lead list after the event',
+  'Your video in every sponsor block on the main stage, plus the sponsor reel on the side screens all day',
+  'Logo on stage, screens and the conference website',
+  'VIP lunch access with the speakers',
+];
+
+const terms = [
+  {
+    heading: 'Flat sponsorships only',
+    body: 'I do not take affiliate deals. They are a poor use of my time, the law requires a disclosure in every description, and they make the video feel less genuine to the people watching. A flat fee keeps the integration honest.',
+  },
+  {
+    heading: 'Very few brands',
+    body: 'I only work with a small number of brands. If you look through my last 100 or so videos, you will not find a brand promotion in them, so my audience is not worn out by ads the way it is on a lot of channels.',
+  },
+  {
+    heading: 'No scripts',
+    body: 'I talk about your product in my own words, the same way I talk about everything else on the channel. You will not get a read script, because my audience would spot one instantly.',
+  },
+  {
+    heading: 'Payment upfront',
+    body: 'Payment is made in full before the videos are produced.',
+  },
+];
+---
+
+<BaseLayout {title} {description} path="/for/searchable/" noindex="nofollow">
+  <main>
+    <section class="border-b border-tint-border bg-tint">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+        <p class="font-display text-xs font-bold uppercase tracking-wider text-dim">For Searchable</p>
+        <h1 class="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+          Working together: Searchable
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          Thanks for reaching out, JP and Louis. Here are the two ways we can work together, and how I work. The videos run on my YouTube channel,{' '}
+          <a href="https://www.youtube.com/@kasradash" rel="noopener" target="_blank" class="font-semibold text-lavender transition hover:text-white">@kasradash</a>, which had 37.4k subscribers in November 2026.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-label="Pricing">
+      <div class="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+        {packages.map((p) => (
+          <div class={`flex flex-col rounded-[20px] border p-7 ${p.featured ? 'border-brand-500/60 bg-deep shadow-lg shadow-brand-500/15' : 'border-tint-border bg-tint'}`}>
+            {p.featured && <p class="font-display text-xs font-bold uppercase tracking-wider text-brand-600">Best value</p>}
+            <h2 class={`font-display text-lg font-bold text-ink ${p.featured ? 'mt-2' : ''}`}>{p.name}</h2>
+            <p class="mt-3 font-display text-4xl font-bold tracking-tight text-ink">{p.price}</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{p.detail}</p>
+            <a
+              href={contactHref}
+              class={`mt-6 inline-flex justify-center px-6 py-3 text-sm font-bold transition ${p.featured ? 'btn-gradient shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/40' : 'rounded-full border border-tint-border text-ink hover:border-brand-500 hover:bg-brand-500/10'}`}
+            >
+              Let's talk
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div class="mx-auto mt-5 max-w-3xl rounded-[20px] border border-tint-border bg-tint p-6">
+        <h2 class="font-display text-base font-bold text-ink">What Platinum includes</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
+          {platinum.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <div class="mx-auto mt-5 max-w-3xl rounded-[20px] border border-tint-border bg-tint p-6 text-center">
+        <p class="text-sm leading-relaxed text-muted">
+          <strong class="font-display font-bold text-ink">Shorts add-on:</strong> add Shorts to any video for an extra £150.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-t border-tint-border bg-tint py-14" aria-label="How I work">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">How I work</h2>
+        <div class="mt-8 space-y-8">
+          {terms.map((t) => (
+            <div>
+              <h3 class="font-display text-base font-bold text-ink">{t.heading}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{t.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Want a slot?</h2>
+        <p class="mx-auto mt-3 max-w-xl text-muted">
+          Let me know which option works best for you, and we will get the first video booked in.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href={contactHref} class="btn-gradient px-6 py-3 text-sm font-bold shadow-lg shadow-brand-500/25 transition hover:shadow-xl hover:shadow-brand-500/40">
+            Reply by email
+          </a>
+          <a href="https://themasterminders.com" rel="noopener" target="_blank" class="rounded-full border border-tint-border px-6 py-3 text-sm font-bold text-ink transition hover:border-brand-500 hover:bg-brand-500/10">
+            See The Masterminders
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
