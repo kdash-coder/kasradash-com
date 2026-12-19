@@ -4,71 +4,33 @@ import { SITE_URL } from '../../lib/site';
 import { CAPTURE_ENDPOINT, captureEnabled, sourceTag } from '../../lib/capture';
 
 /*
- * The Repurposing Prompt: free page for the long-form video "be omnipresent in
- * 2027 (search everywhere)". The prompt is open on the page; the form is an
- * optional "email it to me" so people can keep a copy.
+ * The Repurposing Prompt: opt-in page for the long-form video "be omnipresent in
+ * 2027 (search everywhere)". The prompt itself is NOT on this page: it is only in
+ * the PDF people get after they opt in.
  *
- * Same capture path as every other form: src/lib/capture-client.ts posts to the
- * universal GoHighLevel webhook ("Website email capture (universal)"), which emails
- * asset_url to the contact. Tag: src:repurposing-prompt. asset_url points back at
- * the prompt on this page (there is no PDF).
+ * Same capture path as every other checklist: src/lib/capture-client.ts posts to
+ * the universal GoHighLevel webhook ("Website email capture (universal)"), which
+ * emails asset_url to the contact. Tag: src:repurposing-prompt.
  *
- * PROMPT below is verbatim as Kasra approved it. Do not edit the wording.
+ * PDF: public/downloads/repurposing-prompt.pdf (3 pages: how to use, the prompt
+ * verbatim, the worked example). Source HTML and the verbatim prompt text in
+ * ~/.hermes/videos/2026-12-19-omnipresent/lead-magnet/.
  */
 const path = '/free/repurposing-prompt/';
-const title = 'The Repurposing Prompt (free AI prompt)';
+const title = 'The Repurposing Prompt (free PDF)';
 const description =
-  'One blog post or video transcript in, a native piece for YouTube, Instagram, TikTok, X, LinkedIn, Facebook and email out. Copy the prompt free.';
+  'One blog post or video transcript in, a native piece for YouTube, Instagram, TikTok, X, LinkedIn, Facebook and email out. Get the prompt free.';
 const SOURCE = 'repurposing-prompt';
 const TAG = sourceTag(SOURCE);
 const ASSET_NAME = 'The Repurposing Prompt';
-const ASSET_URL = `${SITE_URL}${path}#prompt`;
+const ASSET_URL = `${SITE_URL}/downloads/repurposing-prompt.pdf`;
 const SKOOL = 'https://www.skool.com/the-new-search';
 
-const PROMPT = `You are my content repurposing editor. I'll paste one blog post (or a video transcript). Turn it into a native piece for each channel below. Don't shorten one version into the next: write each one from the source, for how people use that platform.
-
-Rules for every channel:
-- These are cold audiences. Give value first. No hard selling, no "book a call" as the main message. At most one soft mention of where to find more.
-- Every piece must stand on its own and teach one clear thing. If a version doesn't say anything useful by itself, rewrite it.
-- Use only facts, numbers and examples that are in the source. Never invent stats, results or quotes.
-- Write in my voice: [describe your voice, e.g. plain, direct, UK English, no hype words].
-- My business: [what you do, who you serve, where].
-
-1. YouTube video (8–12 min script)
-- A hook in the first 15 seconds that names the viewer's problem and promises the payoff.
-- Numbered steps, each with an example. Keep one strong result or number for near the end.
-- A title (under 60 characters), a description with chapters, and 3 thumbnail text ideas (max 4 words).
-
-2. Instagram Reel (30–60 sec script) + caption
-- Pick ONE idea from the source. It is not a summary of the whole post.
-- Line 1 is the hook as on-screen text. Then a quick burst: 3–5 short lines, one point each.
-- Caption: 2–4 short lines plus a question to drive comments. 3–5 relevant hashtags.
-
-3. TikTok (same idea as the Reel or a different one, 20–45 sec)
-- More casual than the Reel. Start mid-thought. One surprising point.
-
-4. X article (800–1,500 words)
-- A headline that states the claim. Short paragraphs, subheadings, a concrete example in every section.
-- Plus one standalone X post (under 280 characters) to share the article.
-
-5. LinkedIn post (150–300 words)
-- First 2 lines must earn the "see more" click: a lesson, a mistake or a result from the source.
-- Short lines, white space, a takeaway the reader can use today. End with a question. No hashtag spam (max 3).
-
-6. Facebook post (80–200 words)
-- Conversational, like talking to a local customer. One practical tip and a question to start comments.
-
-7. Email newsletter (300–600 words)
-- A subject line (under 50 characters) and preview text that make one clear promise.
-- Written to people who already know me: warmer and more personal than the social posts. Open with a short story or observation, then the one lesson from the source, then a practical step they can take this week.
-- One link at most (to the full post or video). No sales pitch.
-
-Output each channel under its own heading, ready to paste. After all seven, list which facts from the source you used in each piece, so I can check nothing was made up.`;
 
 const steps = [
   {
     h: 'Copy the prompt',
-    p: 'Press the "Copy prompt" button below. Open ChatGPT, Claude or Gemini and paste it into a new chat. Don\'t press send yet.',
+    p: 'Copy the whole prompt from the PDF. Open ChatGPT, Claude or Gemini and paste it into a new chat. Don\'t press send yet.',
   },
   {
     h: 'Fill in the two brackets',
@@ -122,13 +84,12 @@ Have you ever had to top up your boiler pressure? How did it go?`;
     <section class="border-b border-tint-border bg-tint">
       <div class="mx-auto grid max-w-6xl gap-x-10 gap-y-5 px-4 pt-4 pb-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:py-14">
         <div class="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
-          <p class="hidden sm:inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-deep px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Free AI prompt</p>
+          <p class="hidden sm:inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-deep px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Free PDF</p>
           <h1 class="max-w-2xl font-display text-3xl sm:mt-4 font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.9rem]" style="text-wrap:balance">
             The Repurposing Prompt
           </h1>
           <p class="mt-3 max-w-xl text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">Put one blog post or video transcript in. Get a piece made for each channel out, written for how people use that platform.</p>
-          <p class="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">It's the prompt from my video on being everywhere people search in 2027. It's free, and you can copy it below.</p>
-          <a href="#prompt" class="btn-gradient mt-6 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Copy the prompt <span aria-hidden="true" class="ml-1.5">↓</span></a>
+          <p class="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">It's the prompt from my video on being everywhere people search in 2027. Enter your name and email and I'll send it to you free, with a step by step guide and a worked example.</p>
         </div>
 
         <div class="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
@@ -145,7 +106,7 @@ Have you ever had to top up your boiler pressure? How did it go?`;
         </div>
 
         <div
-          class="lm-box order-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          class="lm-box scroll-mt-24 order-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1"
           id="lm-form"
           data-endpoint={CAPTURE_ENDPOINT}
           data-source={SOURCE}
@@ -154,8 +115,8 @@ Have you ever had to top up your boiler pressure? How did it go?`;
           data-asset-url={ASSET_URL}
         >
           <div class="lm-ask">
-            <h2 class="font-display text-2xl font-bold leading-tight tracking-tight text-ink">Want a copy in your inbox?</h2>
-            <p class="mt-2 hidden text-base leading-relaxed text-muted sm:block">The prompt is free on this page. If you'd like to keep it, enter your name and email and I'll send you the link so you can find it again.</p>
+            <h2 class="font-display text-2xl font-bold leading-tight tracking-tight text-ink">Get the prompt</h2>
+            <p class="mt-2 hidden text-base leading-relaxed text-muted sm:block">Enter your name and email and I'll send the PDF straight to your inbox. It's 3 pages: how to use it, the full prompt ready to copy, and a worked example.</p>
             <form class="mt-3 grid gap-3 sm:mt-6" novalidate>
               <label class="sr-only" for="lm-name">First name</label>
               <input id="lm-name" name="first_name" type="text" required autocomplete="given-name" placeholder="First name" maxlength="60" class="lm-input" />
@@ -165,7 +126,7 @@ Have you ever had to top up your boiler pressure? How did it go?`;
               <div class="lm-hp" aria-hidden="true">
                 <label>Company website <input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
               </div>
-              <button type="submit" class="btn-gradient mt-1 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Email me the prompt</button>
+              <button type="submit" class="btn-gradient mt-1 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Send me the prompt</button>
             </form>
             <p class="lm-error mt-3 text-sm text-[#fca5a5]" role="alert" hidden></p>
             <p class="mt-4 text-xs leading-relaxed text-dim">
@@ -176,8 +137,8 @@ Have you ever had to top up your boiler pressure? How did it go?`;
 
           <div class="lm-done" hidden>
             <h2 class="font-display text-2xl font-bold leading-tight tracking-tight text-ink" tabindex="-1">It's on its way to your inbox.</h2>
-            <p class="mt-3 text-base leading-relaxed text-muted">If it isn't there in a few minutes, check your spam or Promotions folder. You don't have to wait, though:</p>
-            <a href="#prompt" class="btn-gradient mt-5 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Copy the prompt now</a>
+            <p class="mt-3 text-base leading-relaxed text-muted">If it isn't there in a few minutes, check your spam or Promotions folder. Or grab it right now:</p>
+            <a href={ASSET_URL} target="_blank" rel="noopener" class="btn-gradient mt-5 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Download the prompt (PDF)</a>
             <p class="mt-8 border-t border-tint-border pt-6 text-base leading-relaxed text-ink">
               Doing this on your own is slow. My Skool group The New Search has the courses, the tools and a live call every Wednesday. Run one post through the prompt, then bring the results to the next call.
             </p>
@@ -203,22 +164,6 @@ Have you ever had to top up your boiler pressure? How did it go?`;
       </ol>
     </section>
 
-    <section id="prompt" class="scroll-mt-24 border-y border-tint-border bg-tint">
-      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">The prompt</h2>
-            <p class="mt-2 text-base text-muted">Copy all of it. Then fill in the two parts in [square brackets].</p>
-          </div>
-          <button type="button" class="rp-copy btn-gradient inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold text-white" data-copy-target="rp-prompt">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true"><path d="M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z" /><path d="M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z" /></svg>
-            <span class="rp-copy-label">Copy prompt</span>
-          </button>
-        </div>
-        <pre id="rp-prompt" class="rp-prompt mt-6" tabindex="0">{PROMPT}</pre>
-        <p class="rp-copy-status mt-3 text-sm text-muted" role="status" aria-live="polite"></p>
-      </div>
-    </section>
 
     <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
       <p class="inline-flex rounded-full border border-tint-border bg-deep px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">Example</p>
@@ -243,6 +188,14 @@ Have you ever had to top up your boiler pressure? How did it go?`;
           <h3 class="font-display text-lg font-bold text-ink">The fact check</h3>
           <p class="mt-1 text-base leading-relaxed text-muted">Every fact in both posts (five minutes, below 1 bar, the silver filling loop, 1 to 1.5 bar, a drop within a week means a leak) is in the source. Nothing was added. That's what you check in step 4.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="border-t border-tint-border bg-tint">
+      <div class="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 lg:py-16">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Get the prompt free</h2>
+        <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted">Enter your name and email and the PDF comes straight to your inbox.</p>
+        <a href="#lm-form" class="btn-gradient mt-6 inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-bold text-white">Send me the prompt <span aria-hidden="true" class="ml-1.5">↑</span></a>
       </div>
     </section>
   </main>
@@ -288,20 +241,6 @@ Have you ever had to top up your boiler pressure? How did it go?`;
     color: var(--color-ink);
     font-weight: 700;
   }
-  .rp-prompt {
-    max-height: 32rem;
-    overflow: auto;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    border-radius: 16px;
-    border: 1px solid rgba(132, 92, 254, 0.45);
-    background: #000;
-    color: var(--color-ink);
-    padding: 1.25rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  .rp-prompt:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
   .rp-card {
     border-radius: 16px;
     border: 1px solid var(--color-tint-border);
@@ -310,37 +249,6 @@ Have you ever had to top up your boiler pressure? How did it go?`;
   }
 </style>
 
-<script>
-  const btn = document.querySelector<HTMLButtonElement>('.rp-copy');
-  const status = document.querySelector<HTMLElement>('.rp-copy-status');
-  if (btn) {
-    const label = btn.querySelector<HTMLElement>('.rp-copy-label')!;
-    btn.addEventListener('click', async () => {
-      const pre = document.getElementById(btn.dataset.copyTarget ?? '');
-      if (!pre) return;
-      const text = pre.textContent ?? '';
-      let ok = false;
-      try {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } catch {
-        // Fallback for older browsers: select the text so the reader can copy it.
-        const range = document.createRange();
-        range.selectNodeContents(pre);
-        const sel = window.getSelection();
-        sel?.removeAllRanges();
-        sel?.addRange(range);
-        try { ok = document.execCommand('copy'); } catch { ok = false; }
-      }
-      label.textContent = ok ? 'Copied' : 'Copy prompt';
-      if (status) status.textContent = ok ? 'Copied. Now paste it into a new chat and fill in the two brackets.' : 'The prompt is selected. Press Ctrl+C (or Cmd+C on a Mac) to copy it.';
-      if (ok) {
-        try { (window as any).gtag?.('event', 'copy_prompt', { prompt: 'repurposing-prompt' }); } catch { /* optional */ }
-        setTimeout(() => { label.textContent = 'Copy prompt'; }, 2500);
-      }
-    });
-  }
-</script>
 
 {
   captureEnabled && (
