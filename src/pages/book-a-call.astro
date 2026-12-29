@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Book an SEO Discovery Call | Kasra Dash';
+const description = 'Book a 20-minute SEO discovery call with Kasra Dash to discuss your business, profitable enquiries and where SEO could deliver a return.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Book a call', href: '/book-a-call/' },
+];
+const bookingUrl = 'https://api.leadconnectorhq.com/widget/booking/r4WS8ERa9g0m2rgUygbK';
+---
+
+<BaseLayout {title} {description} path="/book-a-call/" breadcrumbs={crumbs}>
+  <main>
+    <section class="border-b border-tint-border bg-tint">
+      <div class="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-12">
+        <Breadcrumbs {crumbs} />
+        <p class="mt-6 text-sm font-bold uppercase tracking-widest text-brand-500">20-minute discovery call · Google Meet</p>
+        <h1 class="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">Let's talk about growing your business.</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">SEO should bring in profitable enquiries, not just more traffic. Let's get to know your business and find the opportunities that could make a real difference.</p>
+      </div>
+    </section>
+    <section class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div class="min-w-0">
+        <h2 class="mb-4 font-display text-2xl font-bold text-ink">Choose a time that suits you</h2>
+        <div class="overflow-hidden rounded-[20px] border border-tint-border bg-white">
+          <iframe src={bookingUrl} id="r4WS8ERa9g0m2rgUygbK_1798555484708" title="Schedule your SEO discovery call with Kasra Dash" class="block w-full border-0" style="width:100%;border:none;overflow:hidden;min-height:660px" scrolling="no"></iframe>
+          <script is:inline src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-muted">Calendar not loading? <a href={bookingUrl} class="font-bold text-brand-500 underline" target="_blank" rel="noopener noreferrer">Open the booking calendar directly.</a></p>
+        <p class="mt-2 text-xs leading-relaxed text-muted">Booking details are processed by HighLevel to arrange your appointment. See our <a href="/privacy-policy/" class="underline">privacy policy</a>.</p>
+      </div>
+      <aside class="space-y-5">
+        <div class="rounded-[20px] border border-tint-border bg-tint p-6">
+          <h2 class="font-display text-lg font-bold text-ink">What we'll cover</h2>
+          <ul class="mt-4 space-y-4 text-sm leading-relaxed text-muted">
+            <li><span class="font-bold text-ink">Your goals.</span> Which products or services make you the most money?</li>
+            <li><span class="font-bold text-ink">Your opportunities.</span> Which searches could attract the right customers?</li>
+            <li><span class="font-bold text-ink">Your investment.</span> How can we prioritise SEO around measurable enquiries and sales?</li>
+          </ul>
+        </div>
+        <div class="rounded-[20px] border border-tint-border bg-tint p-6">
+          <h2 class="font-display text-lg font-bold text-ink">A practical conversation</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted">No obligation. We'll discuss your goals and current situation before recommending a strategy or a budget.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  @media (max-width: 640px) {
+    iframe { min-height: 840px !important; }
+  }
+</style>
